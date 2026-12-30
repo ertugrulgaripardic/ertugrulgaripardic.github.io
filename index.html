@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: dark;
@@ -18,11 +18,14 @@
     --line: rgba(255,255,255,.08);
     --line-gold: rgba(200,162,90,.38);
     --text: #E9ECF3;
+    --soft: #C4CBDA;
     --muted: #98A2B8;
     --gold: #C8A25A;
     --gold-soft: rgba(200,162,90,.12);
+    --ok: #3DDC84;
     --serif: "Fraunces", Georgia, "Times New Roman", serif;
     --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -39,7 +42,7 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
-  .wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
 
   /* nav */
   .nav {
@@ -50,110 +53,120 @@
     border-bottom: 1px solid var(--line);
   }
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .mono { font-family: var(--serif); font-size: 1.25rem; letter-spacing: .04em; }
-  .mono span { color: var(--gold); }
+  .mono-logo { font-family: var(--serif); font-size: 1.25rem; letter-spacing: .04em; }
+  .mono-logo span { color: var(--gold); }
   .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: .9rem; color: var(--muted); }
   .nav ul a:hover { color: var(--text); }
   .nav .gh { font-size: .85rem; border: 1px solid var(--line-gold); padding: 7px 16px; border-radius: 999px; color: var(--gold); transition: background .2s; }
   .nav .gh:hover { background: var(--gold-soft); }
 
-  /* hero */
-  .hero { padding: 72px 0 56px; text-align: center; }
-  .eyebrow { color: var(--gold); letter-spacing: .22em; text-transform: uppercase; font-size: .78rem; font-weight: 500; }
-  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; margin: 14px 0 12px; letter-spacing: -.01em; }
-  .role { color: var(--muted); font-size: 1.1rem; margin: 0 auto; max-width: 640px; }
-
-  .orbit {
-    margin: 56px auto 40px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    grid-template-areas:
-      ".    top    ."
-      "left center right"
-      ".    bottom .";
-    align-items: center;
-    gap: 20px 36px;
-    max-width: 980px;
+  /* shared bits */
+  .tag { font-family: var(--code); font-size: .76rem; color: var(--gold); letter-spacing: .04em; }
+  .tag i { color: var(--muted); font-style: normal; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.6vw, 2.4rem); margin: 8px 0 28px; letter-spacing: -.005em; }
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .card {
+    background: linear-gradient(180deg, var(--surface), var(--bg-2));
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px 26px;
   }
-  .col { display: flex; flex-direction: column; gap: 22px; }
-  .col.left { grid-area: left; align-items: flex-end; }
-  .col.right { grid-area: right; align-items: flex-start; }
-  .top { grid-area: top; justify-self: center; }
-  .bottom { grid-area: bottom; justify-self: center; }
-  .center { grid-area: center; }
 
-  .chip {
-    display: inline-block;
-    padding: 10px 22px;
-    border: 1px solid var(--line-gold);
-    border-radius: 999px;
-    background: linear-gradient(180deg, rgba(200,162,90,.10), rgba(200,162,90,.03));
-    color: var(--text);
-    font-size: .95rem; font-weight: 500; letter-spacing: .01em;
-    white-space: nowrap;
-    transform: translateX(var(--dx, 0));
-    transition: border-color .2s, background .2s, transform .2s;
-  }
-  .chip:hover { border-color: var(--gold); background: var(--gold-soft); }
-  .chip.strong { border-color: var(--gold); color: var(--gold); }
-  .left .chip:nth-child(1) { --dx: 34px; }
-  .left .chip:nth-child(2) { --dx: 8px; }
-  .left .chip:nth-child(3) { --dx: 8px; }
-  .left .chip:nth-child(4) { --dx: 34px; }
-  .right .chip:nth-child(1) { --dx: -34px; }
-  .right .chip:nth-child(2) { --dx: -8px; }
-  .right .chip:nth-child(3) { --dx: -8px; }
-  .right .chip:nth-child(4) { --dx: -34px; }
+  /* hero bento */
+  .hero { padding: 44px 0 64px; }
+  .bento { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; align-items: stretch; }
+  .stack { display: grid; gap: 16px; grid-template-rows: auto auto 1fr; }
 
-  .avatar-wrap {
-    position: relative; width: 280px; height: 280px; border-radius: 50%;
+  .profile { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 38px 30px 32px; }
+  .eyebrow { color: var(--gold); letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; font-weight: 500; }
+  .photo-ring {
+    position: relative; width: min(320px, 78%); aspect-ratio: 1; margin: 24px 0 26px;
     padding: 6px;
+    border-radius: 38% 34% 40% 36% / 36% 40% 34% 38%;
     background: conic-gradient(from 140deg, var(--gold), #7a5f2c, var(--gold), #e8d3a0, var(--gold));
     box-shadow: 0 0 0 10px rgba(200,162,90,.06), 0 30px 80px rgba(0,0,0,.55);
   }
-  .avatar {
-    position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  .photo {
+    position: relative; width: 100%; height: 100%; overflow: hidden;
+    border-radius: inherit;
+    border: 4px solid var(--bg);
     background: linear-gradient(160deg, #1b2742, #0d1424);
     display: grid; place-items: center;
-    border: 4px solid var(--bg);
   }
-  .avatar .initials { font-family: var(--serif); font-size: 4.4rem; color: var(--gold); letter-spacing: .04em; }
-  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
-
-  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
-  .btn { padding: 12px 26px; border-radius: 999px; font-weight: 500; font-size: .95rem; border: 1px solid var(--line-gold); transition: transform .2s, background .2s; }
+  .photo .initials { font-family: var(--serif); font-size: 4.4rem; color: var(--gold); letter-spacing: .04em; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 2.7rem); line-height: 1.1; margin: 0 0 10px; letter-spacing: -.01em; }
+  .role { color: var(--muted); font-size: 1.02rem; margin: 0 0 22px; max-width: 420px; }
+  .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: auto; }
+  .btn { padding: 10px 19px; border-radius: 999px; font-weight: 500; font-size: .92rem; border: 1px solid var(--line-gold); transition: transform .2s, background .2s; }
   .btn:hover { transform: translateY(-2px); }
   .btn.primary { background: var(--gold); color: #1a1405; border-color: var(--gold); }
   .btn.primary:hover { background: #d7b36c; }
-  .btn.ghost { color: var(--text); }
   .btn.ghost:hover { background: var(--gold-soft); }
 
-  /* sections */
-  section { padding: 76px 0; border-top: 1px solid var(--line); }
-  .label { color: var(--gold); letter-spacing: .22em; text-transform: uppercase; font-size: .75rem; font-weight: 500; }
-  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.6vw, 2.4rem); margin: 10px 0 28px; letter-spacing: -.005em; }
-  .about p { max-width: 760px; color: #C4CBDA; font-size: 1.06rem; margin: 0; }
+  .status { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px 26px; }
+  .status .now { display: flex; align-items: center; gap: 14px; font-weight: 500; }
+  .dot { position: relative; width: 12px; height: 12px; border-radius: 50%; background: var(--ok); flex: none; }
+  .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ok); }
 
-  .timeline { display: grid; gap: 22px; }
-  .job {
-    display: grid; grid-template-columns: 200px 1fr; gap: 28px;
-    background: linear-gradient(180deg, var(--surface), var(--bg-2));
-    border: 1px solid var(--line); border-radius: 18px; padding: 28px 30px;
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .kpi { padding: 20px 22px; }
+  .kpi b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.7rem); line-height: 1; color: var(--gold); }
+  .kpi span { display: block; margin-top: 10px; color: var(--muted); font-size: .86rem; line-height: 1.4; }
+
+  .core { display: flex; flex-direction: column; }
+  .core .logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 12px; margin-top: 20px; flex: 1; align-content: space-evenly; }
+  .core .tool { font-size: .86rem; }
+
+  .about-card { margin-top: 16px; padding: 28px 32px; }
+  .about-card p { margin: 10px 0 0; color: var(--soft); font-size: 1.04rem; max-width: 900px; }
+
+  /* logo tiles */
+  .ico {
+    width: 52px; height: 52px; border-radius: 15px; flex: none;
+    background: #F4F6FB;
+    display: grid; place-items: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.6);
+    font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: #1b2742;
+    transition: transform .2s;
   }
-  .job .when { color: var(--gold); font-size: .88rem; font-weight: 500; letter-spacing: .03em; }
+  .ico img { width: 28px; height: 28px; display: block; }
+  .core .ico { width: 72px; height: 72px; border-radius: 21px; }
+  .core .ico img { width: 38px; height: 38px; }
+  .tool:hover .ico { transform: translateY(-3px) rotate(-2deg); }
+
+  /* skills */
+  .groups { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .group { grid-column: span 4; }
+  .group.wide { grid-column: 1 / -1; }
+  .group.s6 { grid-column: span 6; }
+  .group.s3 { grid-column: span 3; }
+  .group h3 { margin: 0 0 18px; font-family: var(--code); font-weight: 500; font-size: .78rem; letter-spacing: .06em; color: var(--gold); }
+  .group h3 i { color: var(--muted); font-style: normal; }
+  .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 16px 10px; }
+  .tool { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; font-size: .82rem; color: var(--soft); line-height: 1.25; }
+
+  /* selected work */
+  .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .case h3 { margin: 12px 0 10px; font-family: var(--serif); font-weight: 600; font-size: 1.3rem; }
+  .case p { margin: 0 0 16px; color: var(--soft); }
+  .case .stk { display: flex; flex-wrap: wrap; gap: 8px; }
+  .case .stk span { font-family: var(--code); font-size: .74rem; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: #CFD5E3; }
+
+  /* experience */
+  .timeline { display: grid; gap: 16px; }
+  .job { display: grid; grid-template-columns: 210px 1fr; gap: 28px; padding: 28px 30px; }
+  .job .when { color: var(--gold); font-family: var(--code); font-size: .84rem; letter-spacing: .02em; }
   .job .where { color: var(--muted); font-size: .88rem; margin-top: 6px; }
   .job h3 { margin: 0 0 12px; font-family: var(--serif); font-weight: 600; font-size: 1.25rem; }
-  .job ul { margin: 0; padding-left: 18px; color: #C4CBDA; }
+  .job ul { margin: 0; padding-left: 18px; color: var(--soft); }
   .job li { margin-bottom: 8px; padding-left: 4px; }
   .job li::marker { color: var(--gold); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-  .card { background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; }
-  .card h3 { margin: 0 0 14px; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tags span { font-size: .88rem; padding: 5px 13px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: #CFD5E3; }
-  .card p { margin: 0; color: #C4CBDA; }
-  .card .sub { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .two h3 { margin: 0 0 14px; font-family: var(--code); font-weight: 500; font-size: .78rem; letter-spacing: .06em; color: var(--gold); }
+  .two p { margin: 0; color: var(--soft); }
+  .two .sub { color: var(--muted); font-size: .92rem; margin-top: 4px; }
 
   footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--muted); font-size: .9rem; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -161,25 +174,35 @@
   footer .links { display: flex; gap: 22px; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hero > .wrap > * { animation: rise .7s ease both; }
-    .hero > .wrap > *:nth-child(2) { animation-delay: .08s; }
-    .hero > .wrap > *:nth-child(3) { animation-delay: .16s; }
-    .hero > .wrap > *:nth-child(4) { animation-delay: .26s; }
-    .hero > .wrap > *:nth-child(5) { animation-delay: .36s; }
+    .dot::after { animation: ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes ping { 0% { transform: scale(1); opacity: .65; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+    .photo-ring { animation: morph 14s ease-in-out infinite; }
+    @keyframes morph {
+      0%, 100% { border-radius: 38% 34% 40% 36% / 36% 40% 34% 38%; }
+      50%      { border-radius: 34% 40% 35% 41% / 40% 35% 41% 34%; }
+    }
+    .bento > *, .stack > * { animation: rise .7s ease both; }
+    .stack > *:nth-child(2) { animation-delay: .08s; }
+    .stack > *:nth-child(3) { animation-delay: .16s; }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: 1fr; }
+    .group, .group.s6, .group.s3 { grid-column: 1 / -1; }
+    .core .logos { grid-template-columns: repeat(4, 1fr); }
     .nav ul { display: none; }
-    .hero { padding-top: 48px; }
-    .orbit { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 40px; }
-    .center { order: 1; }
-    .top, .col, .bottom { order: 2; }
-    .col { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center !important; gap: 10px; }
-    .chip { transform: none !important; padding: 8px 16px; font-size: .88rem; }
-    .avatar-wrap { width: 220px; height: 220px; }
     .job { grid-template-columns: 1fr; gap: 12px; padding: 22px; }
     section { padding: 56px 0; }
+  }
+  @media (max-width: 520px) {
+    .kpis { grid-template-columns: 1fr; }
+    .kpi { display: flex; align-items: baseline; gap: 14px; }
+    .kpi span { margin-top: 0; }
+    .about-card { padding: 24px 22px; }
+    .tools { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+    .core .logos { grid-template-columns: repeat(2, 1fr); }
+    .core .ico { width: 64px; height: 64px; }
   }
 </style>
 </head>
@@ -187,11 +210,11 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="mono" href="#top">E<span>.</span>G</a>
+    <a class="mono-logo" href="#top">E<span>.</span>G</a>
     <ul>
-      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Stack</a></li>
+      <li><a href="#work">Selected work</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
       <li><a href="#education">Education</a></li>
     </ul>
     <a class="gh" href="https://github.com/ertugrulgaripardic" target="_blank" rel="noopener">GitHub</a>
@@ -201,69 +224,185 @@
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <div class="eyebrow">Application Operations &middot; Site Reliability</div>
-      <h1>Ertuğrul Garipardıç</h1>
-      <p class="role">I keep high-traffic production systems healthy, observable and automated, around the clock.</p>
+      <div class="bento">
 
-      <div class="orbit">
-        <span class="chip top strong">Kubernetes</span>
-
-        <div class="col left">
-          <span class="chip">CI/CD</span>
-          <span class="chip">Helm</span>
-          <span class="chip">Linux</span>
-          <span class="chip">Kafka</span>
-        </div>
-
-        <div class="center">
-          <div class="avatar-wrap">
-            <div class="avatar">
+        <div class="card profile">
+          <div class="eyebrow">Application Operations &middot; SRE</div>
+          <div class="photo-ring">
+            <div class="photo">
               <span class="initials">EG</span>
               <img src="1789937229078%202.png" alt="Portrait of Ertuğrul Garipardıç" onerror="this.remove()">
             </div>
           </div>
+          <h1>Ertuğrul Garipardıç</h1>
+          <p class="role">I keep high-traffic production systems healthy, observable and automated, around the clock.</p>
+          <div class="cta">
+            <a class="btn primary" href="#experience">View experience</a>
+            <a class="btn ghost" href="https://github.com/ertugrulgaripardic" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/ertugrulgaripardic" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
         </div>
 
-        <div class="col right">
-          <span class="chip">Prometheus</span>
-          <span class="chip">Grafana</span>
-          <span class="chip">Python</span>
-          <span class="chip">Bash</span>
-        </div>
+        <div class="stack">
+          <div class="card status">
+            <div class="now"><span class="dot" aria-hidden="true"></span><span>All systems operational</span></div>
+            <div class="tag">$ status <i>--env production --oncall 24/7</i></div>
+          </div>
 
-        <span class="chip bottom strong">7/24 L2 Support</span>
+          <div class="kpis">
+            <div class="card kpi"><b>3+</b><span>years in IT support &amp; application operations</span></div>
+            <div class="card kpi"><b>24/7</b><span>production L2 support and on-call</span></div>
+            <div class="card kpi"><b>3</b><span>roles across e-commerce, consumer &amp; SaaS</span></div>
+          </div>
+
+          <div class="card core">
+            <div class="tag">// core stack</div>
+            <div class="logos" aria-label="Core stack">
+              <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="Kubernetes" data-f="K8"></span>Kubernetes</div>
+              <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" data-f="D"></span>Docker</div>
+              <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/gitlab/FC6D26" alt="GitLab" data-f="GL"></span>GitLab</div>
+              <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/prometheus/E6522C" alt="Prometheus" data-f="P"></span>Prometheus</div>
+              <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/grafana/F46800" alt="Grafana" data-f="G"></span>Grafana</div>
+              <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/apachekafka/231F20" alt="Kafka" data-f="Kf"></span>Apache Kafka</div>
+              <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" data-f="Py"></span>Python</div>
+              <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/linux/000000" alt="Linux" data-f="L"></span>Linux</div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="cta">
-        <a class="btn primary" href="#experience">View experience</a>
-        <a class="btn ghost" href="https://github.com/ertugrulgaripardic" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/ertugrulgaripardic" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="card about-card">
+        <div class="tag">$ whoami</div>
+        <p>
+          Application Operations and Site Reliability Engineer with 3+ years in IT support and application operations,
+          including hands-on work running 24/7 production environments. I specialize in Kubernetes-based platforms,
+          CI/CD automation, and observability with Prometheus, Grafana, VictoriaMetrics and New Relic. I script in Bash and Python,
+          manage secrets with HashiCorp Vault, and operate Kafka, Redis and PostgreSQL in production.
+          Incident management, root-cause analysis and change management are part of my daily work, with a steady focus on
+          automation and continuous improvement.
+        </p>
       </div>
     </div>
   </div>
 
-  <section id="about" class="about">
+  <section id="skills">
     <div class="wrap">
-      <div class="label">About</div>
-      <h2>Reliability, with a bias for automation</h2>
-      <p>
-        Application Operations and Site Reliability Engineer with 3+ years in IT support and application operations,
-        including hands-on work running 24/7 production environments. I specialize in Kubernetes-based platforms,
-        CI/CD automation, and observability with Prometheus, Grafana, VictoriaMetrics and New Relic. I script in Bash and Python,
-        manage secrets with HashiCorp Vault, and operate Kafka, Redis and PostgreSQL in production.
-        Incident management, root-cause analysis and change management are part of my daily work, with a steady focus on
-        automation and continuous improvement.
-      </p>
+      <div class="tag">$ ls ~/stack</div>
+      <h2>Tools I work with</h2>
+      <div class="groups">
+
+        <div class="card group">
+          <h3>containers <i>&amp; orchestration</i></h3>
+          <div class="tools">
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="" data-f="K8"></span>Kubernetes</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" data-f="D"></span>Docker</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/helm/0F1689" alt="" data-f="H"></span>Helm / helmfile</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/redhatopenshift/EE0000" alt="" data-f="OS"></span>OpenShift</div>
+          </div>
+        </div>
+
+        <div class="card group">
+          <h3>ci/cd <i>&amp; version control</i></h3>
+          <div class="tools">
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/gitlab/FC6D26" alt="" data-f="GL"></span>GitLab CI/CD</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/jenkins/D24939" alt="" data-f="J"></span>Jenkins</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/git/F05032" alt="" data-f="Gt"></span>Git</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/github/181717" alt="" data-f="GH"></span>GitHub</div>
+          </div>
+        </div>
+
+        <div class="card group">
+          <h3>messaging <i>&amp; streaming</i></h3>
+          <div class="tools">
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/apachekafka/231F20" alt="" data-f="Kf"></span>Apache Kafka</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/rabbitmq/FF6600" alt="" data-f="R"></span>RabbitMQ</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/debezium/FF0000" alt="" data-f="Db"></span>Debezium (CDC)</div>
+          </div>
+        </div>
+
+        <div class="card group wide">
+          <h3>observability <i>&amp; monitoring</i></h3>
+          <div class="tools">
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/newrelic/008C99" alt="" data-f="NR"></span>New Relic (APM)</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/prometheus/E6522C" alt="" data-f="P"></span>Prometheus</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/victoriametrics/621773" alt="" data-f="VM"></span>VictoriaMetrics</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/grafana/F46800" alt="" data-f="G"></span>Grafana</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/zabbix/CC2936" alt="" data-f="Z"></span>Zabbix</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/graylog/FF3633" alt="" data-f="Gl"></span>Graylog</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/opensearch/005EB8" alt="" data-f="OS"></span>ELK / OpenSearch</div>
+          </div>
+        </div>
+
+        <div class="card group s6">
+          <h3>databases <i>&amp; caching</i></h3>
+          <div class="tools">
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="" data-f="Pg"></span>PostgreSQL</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/mysql/4479A1" alt="" data-f="My"></span>MySQL</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/oracle/F80000" alt="" data-f="Or"></span>Oracle SQL</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/mongodb/47A248" alt="" data-f="Mg"></span>MongoDB</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/redis/FF4438" alt="" data-f="Rd"></span>Redis</div>
+          </div>
+        </div>
+
+        <div class="card group s3">
+          <h3>scripting <i>&amp; security</i></h3>
+          <div class="tools">
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/gnubash/4EAA25" alt="" data-f="$_"></span>Bash</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/python/3776AB" alt="" data-f="Py"></span>Python</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/vault/000000" alt="" data-f="V"></span>HashiCorp Vault</div>
+          </div>
+        </div>
+
+        <div class="card group s3">
+          <h3>operating <i>systems</i></h3>
+          <div class="tools">
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/linux/000000" alt="" data-f="L"></span>Linux (production)</div>
+            <div class="tool"><span class="ico"><img src="https://cdn.simpleicons.org/windows/0078D4" alt="" data-f="W"></span>Windows</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="tag">// selected work</div>
+      <h2>Things I've built and fixed</h2>
+      <div class="work">
+
+        <article class="card case">
+          <div class="tag">// observability</div>
+          <h3>Cutting alert noise with severity tiers</h3>
+          <p>Reworked a flat set of alerts into Low / Medium / High / Critical tiers with a consistent naming standard and inhibit rules, so one real problem produces one actionable page instead of a flood of duplicates.</p>
+          <div class="stk"><span>Prometheus</span><span>vmalert</span><span>Alertmanager</span><span>Grafana</span></div>
+        </article>
+
+        <article class="card case">
+          <div class="tag">// automation</div>
+          <h3>Operational reporting on autopilot</h3>
+          <p>Turned manual alert and incident review into scripts that collect the data and produce ready-to-read reports, giving the team a clearer weekly picture of what is noisy, what is broken and what to fix next.</p>
+          <div class="stk"><span>Python</span><span>Bash</span><span>REST APIs</span></div>
+        </article>
+
+        <article class="card case">
+          <div class="tag">// incident response</div>
+          <h3>From symptom to root cause</h3>
+          <p>Tracing production issues across logs, metrics and message queues, then separating real failures from upstream timing or bad input, and closing each incident with a written root cause and a preventive action.</p>
+          <div class="stk"><span>Kafka</span><span>OpenSearch</span><span>New Relic</span><span>PostgreSQL</span></div>
+        </article>
+
+      </div>
     </div>
   </section>
 
   <section id="experience">
     <div class="wrap">
-      <div class="label">Experience</div>
+      <div class="tag">// experience</div>
       <h2>Where I've worked</h2>
       <div class="timeline">
 
-        <article class="job">
+        <article class="card job">
           <div>
             <div class="when">Sep 2026 &ndash; Present</div>
             <div class="where">Large-scale e-commerce platform</div>
@@ -280,7 +419,7 @@
           </div>
         </article>
 
-        <article class="job">
+        <article class="card job">
           <div>
             <div class="when">Sep 2024 &ndash; Sep 2026</div>
             <div class="where">High-traffic consumer platform</div>
@@ -296,7 +435,7 @@
           </div>
         </article>
 
-        <article class="job">
+        <article class="card job">
           <div>
             <div class="when">Jun 2023 &ndash; Jul 2024</div>
             <div class="where">SaaS e-commerce, Dubai</div>
@@ -315,34 +454,18 @@
     </div>
   </section>
 
-  <section id="skills">
-    <div class="wrap">
-      <div class="label">Skills</div>
-      <h2>Tools I work with</h2>
-      <div class="grid">
-        <div class="card"><h3>Containers &amp; Orchestration</h3><div class="tags"><span>Kubernetes</span><span>Docker</span><span>Helm / helmfile</span><span>OpenShift</span></div></div>
-        <div class="card"><h3>CI/CD &amp; Version Control</h3><div class="tags"><span>GitLab CI/CD</span><span>Jenkins</span><span>Git</span><span>GitHub</span></div></div>
-        <div class="card"><h3>Observability</h3><div class="tags"><span>New Relic (APM)</span><span>Prometheus</span><span>VictoriaMetrics</span><span>Grafana</span><span>Zabbix</span><span>Graylog</span><span>ELK / OpenSearch</span></div></div>
-        <div class="card"><h3>Messaging &amp; Streaming</h3><div class="tags"><span>Apache Kafka</span><span>RabbitMQ</span><span>Debezium (CDC)</span></div></div>
-        <div class="card"><h3>Databases &amp; Caching</h3><div class="tags"><span>PostgreSQL</span><span>MySQL</span><span>Oracle SQL</span><span>MongoDB</span><span>Redis</span></div></div>
-        <div class="card"><h3>Scripting &amp; Security</h3><div class="tags"><span>Bash</span><span>Python</span><span>HashiCorp Vault</span></div></div>
-        <div class="card"><h3>Operating Systems</h3><div class="tags"><span>Linux (production)</span><span>Windows</span></div></div>
-      </div>
-    </div>
-  </section>
-
   <section id="education">
     <div class="wrap">
-      <div class="label">Education &amp; Languages</div>
+      <div class="tag">// education &amp; languages</div>
       <h2>Background</h2>
-      <div class="grid">
+      <div class="two">
         <div class="card">
-          <h3>Education</h3>
+          <h3>education</h3>
           <p>Gebze Technical University</p>
           <p class="sub">B.Sc. in Electronics Engineering &middot; 2018 &ndash; 2023</p>
         </div>
         <div class="card">
-          <h3>Languages</h3>
+          <h3>languages</h3>
           <p>Turkish <span class="sub">&middot; Native</span></p>
           <p>English <span class="sub">&middot; C1 / Advanced</span></p>
         </div>
@@ -361,5 +484,13 @@
   </div>
 </footer>
 
+<script>
+  // If a logo fails to load, show a short text mark instead of a broken image.
+  document.querySelectorAll('.ico img').forEach(function (img) {
+    function fallback() { if (img.parentNode) img.parentNode.textContent = img.dataset.f || ''; }
+    img.addEventListener('error', fallback);
+    if (img.complete && img.naturalWidth === 0) fallback();
+  });
+</script>
 </body>
 </html>
